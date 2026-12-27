@@ -1,0 +1,52 @@
+{
+  "generator": "Built-in image_gen tool",
+  "generated": [
+    {
+      "files": [
+        "hen_soup/finished.jpeg",
+        "thumbnails/hen-soup.webp"
+      ],
+      "prompt": "Use case: photorealistic-natural. Asset type: landscape recipe website photograph, 4:3 composition. Primary request: Traditional Hungarian tyúkhúsleves, a crystal-clear golden broth made from a mature hen, in a deep ivory ceramic soup plate. Thin Hungarian thread egg noodles, thick cooked carrot rounds, pale parsley root slices, recognizable tender pieces of cooked hen meat with a small skin-on wing, a little fresh flat-leaf parsley, tiny natural golden fat droplets. The broth is transparent and light, never creamy, never red. Rustic Hungarian home kitchen table, warm worn wood, simple linen, a spoon. Natural side window light, appetizing believable homemade Sunday lunch, warm cream colors, close three-quarter overhead angle, plate fully visible and centered for responsive cropping. No beef, no text, no watermark, no collage."
+    },
+    {
+      "files": [
+        "beef_soup/finished.jpeg",
+        "thumbnails/beef-soup.webp"
+      ],
+      "prompt": "Use case: photorealistic-natural. Asset type: landscape recipe website photograph, 4:3 composition. Primary request: Traditional Hungarian húsleves, a crystal-clear golden beef broth in a deep ivory ceramic soup plate, with thin Hungarian thread egg noodles, thick cooked carrot rounds, pale parsley root slices, tender boiled beef pieces, a little fresh flat-leaf parsley, tiny natural golden fat droplets. The broth is transparent and light, never creamy or red. Scene: a modest Hungarian home kitchen table, warm worn wood, simple linen, a spoon. Natural side window light, appetizing and believable home cooking, warm cream colors, close three-quarter overhead angle, plate fully visible and centered for responsive cropping. No text, no watermark, no collage."
+    },
+    {
+      "files": [
+        "stuffed_cabbage/finished.jpeg",
+        "thumbnails/stuffed-cabbage.webp"
+      ],
+      "prompt": "Use case: photorealistic-natural. Asset type: landscape recipe website photograph, 4:3 composition. Primary request: Traditional Hungarian töltött káposzta. Three plump cooked sauerkraut cabbage-leaf rolls on a bed of shredded sauerkraut, glossy paprika-tinted light cooking juices, one roll cut to reveal a cooked minced pork and rice filling, a few pieces of smoked pork between the cabbage, a modest spoonful of thick sour cream on top. Cabbage leaves are pale gold with realistic veins and a reddish paprika sheen, not bright green; no tomato sauce. Rustic ivory ceramic plate on a warm worn wooden home kitchen table, simple linen and fork, natural side window light, authentic comforting homemade food, close three-quarter overhead angle, plate fully visible and centered for responsive cropping. No text, no watermark, no collage."
+    },
+    {
+      "files": [
+        "thumbnails/nokedli.webp"
+      ],
+      "prompt": "Use case: photorealistic-natural. Asset type: landscape thumbnail for a Hungarian home cooking recipe index. Primary request: A generous mound of freshly boiled Hungarian nokedli, irregular small soft ivory egg dumplings, on a plain rustic ivory ceramic plate, a simple fork on a worn wooden home kitchen table. No paprika sauce or meat. Natural soft window light, appetizing honest home cooking, close three-quarter overhead composition with the entire plate visible and centered for cropping. No text, no watermark, no collage."
+    },
+    {
+      "files": [
+        "thumbnails/potato-pasta.webp"
+      ],
+      "prompt": "Use case: photorealistic-natural. Asset type: landscape thumbnail for a Hungarian home cooking recipe index. Primary request: Authentic Hungarian krumplis tészta, flat ruffled square pasta coated with mashed potato and finely fried onion, a warm light rusty-orange coating from sweet paprika cooked in lard, rustic and matte, no red tomato sauce. A generous portion on an ivory ceramic plate with two sour pickled cucumbers to the side, a fork, worn wooden home kitchen table. Soft natural window light, appetizing honest homemade food, close three-quarter overhead composition with the full plate centered for cropping. No text, no watermark, no collage."
+    }
+  ],
+  "existingPhotos": [
+    {
+      "file": "thumbnails/chicken-paprikash.webp",
+      "source": "chicken_paprikash/25.jpeg"
+    },
+    {
+      "file": "thumbnails/lecso.webp",
+      "source": "letcho/14.jpeg"
+    },
+    {
+      "file": "thumbnails/potato-dumplings.webp",
+      "source": "potato_dumpling/IMG_4565.jpeg"
+    }
+  ]
+}

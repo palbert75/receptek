@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Paprika &amp; Patience — A Hungarian Home Kitchen</title>
+<meta name="description" content="Browse traditional Hungarian recipes, from chicken paprikash and golden húsleves to stuffed cabbage. Find a dish by its English or Hungarian name." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Spectral:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet" />
@@ -60,20 +61,21 @@
   }
   nav .brand{
     font-family:"Fraunces",serif;font-weight:600;font-size:1.15rem;
-    letter-spacing:.02em;display:flex;align-items:center;gap:.55rem;
+    letter-spacing:.02em;display:flex;align-items:center;gap:.55rem;color:var(--ink);text-decoration:none;
   }
   nav .brand .dot{width:11px;height:11px;border-radius:50%;background:var(--paprika);box-shadow:0 0 0 4px rgba(197,52,30,.18)}
-  nav .links{display:flex;gap:clamp(14px,3vw,38px);font-size:.82rem;text-transform:uppercase;letter-spacing:.18em}
+  nav .links{display:flex;flex-wrap:wrap;justify-content:flex-end;column-gap:clamp(12px,1.8vw,26px);row-gap:2px;max-width:70%;font-size:.82rem;text-transform:uppercase;letter-spacing:.18em}
   nav .links a{color:var(--ink-soft);text-decoration:none;position:relative;padding:4px 0;transition:color .25s}
   nav .links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1.5px;background:var(--paprika);transition:width .3s}
   nav .links a:hover{color:var(--paprika)}
   nav .links a:hover::after{width:100%}
   @media(max-width:640px){nav .links a:not(.cta){display:none}}
+  @media(max-width:640px){nav{gap:14px}nav .brand{font-size:1rem;white-space:nowrap}nav .links{max-width:none;flex:none;font-size:.72rem;letter-spacing:.12em}nav .links a{min-height:44px;display:flex;align-items:center}nav .links .nav-full{display:none}}
 
   /* ---------- HERO ---------- */
   header.hero{
-    min-height:100vh;display:flex;flex-direction:column;justify-content:center;
-    padding:120px clamp(20px,5vw,64px) 60px;position:relative;overflow:hidden;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:140px clamp(20px,5vw,64px) 44px;position:relative;overflow:hidden;
     background:
       radial-gradient(120% 90% at 85% 10%,rgba(224,122,53,.22),transparent 55%),
       radial-gradient(90% 70% at 5% 95%,rgba(197,52,30,.14),transparent 60%),
@@ -86,45 +88,63 @@
   .hero .eyebrow::before{content:"";width:54px;height:1px;background:var(--paprika)}
   .hero h1{
     font-family:"Fraunces",serif;font-weight:300;
-    font-size:clamp(3.2rem,12vw,10.5rem);line-height:.9;letter-spacing:-.02em;
-    max-width:14ch;
+    font-size:clamp(3rem,7vw,6rem);line-height:1;letter-spacing:-.02em;
+    max-width:20ch;
   }
   .hero h1 em{font-style:italic;color:var(--paprika);font-weight:400}
   .hero .lede{
-    margin-top:2rem;max-width:46ch;font-size:clamp(1.05rem,1.6vw,1.35rem);
+    margin-top:1.4rem;max-width:62ch;font-size:clamp(1.05rem,1.6vw,1.2rem);
     line-height:1.65;color:var(--ink-soft);
   }
-  .hero .scroll-cue{
-    margin-top:3.5rem;display:flex;gap:18px;flex-wrap:wrap;
-  }
-  .dish-link{
-    text-decoration:none;color:var(--ink);
-    border:1px solid var(--line);border-radius:2px;
-    padding:14px 22px 14px 18px;display:flex;align-items:center;gap:14px;
-    background:rgba(255,255,255,.35);transition:.3s;backdrop-filter:blur(4px);
-  }
-  .dish-link:hover{background:var(--ink);color:var(--cream);transform:translateY(-3px);box-shadow:var(--shadow)}
-  .dish-link .num{font-family:"Fraunces",serif;font-size:1.5rem;color:var(--paprika)}
-  .dish-link:hover .num{color:var(--ember)}
-  .dish-link .meta b{font-family:"Fraunces",serif;font-weight:500;font-size:1.05rem;display:block}
-  .dish-link .meta span{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
-  .dish-link:hover .meta span{color:var(--cream-soft)}
-
-  .hero-tag{
-    position:absolute;right:clamp(20px,5vw,64px);top:50%;transform:translateY(-50%) rotate(90deg);
-    transform-origin:right center;font-size:.72rem;letter-spacing:.4em;text-transform:uppercase;
-    color:var(--ink-soft);opacity:.5;
-  }
-  @media(max-width:900px){.hero-tag{display:none}}
+  /* ---------- SEARCHABLE RECIPE INDEX ---------- */
+  [hidden]{display:none!important}
+  :focus-visible{outline:3px solid var(--paprika);outline-offset:5px}
+  .skip-link{position:fixed;left:20px;top:-100px;z-index:100;background:var(--cream);color:var(--ink);padding:12px 18px}
+  .skip-link:focus{top:12px}
+  .recipe-index{padding:0 clamp(20px,5vw,64px) clamp(60px,8vw,110px);scroll-margin-top:100px}
+  .index-inner{max-width:1280px;margin:0 auto}
+  .index-toolbar{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;padding-top:30px;border-top:1px solid var(--line);margin-bottom:26px}
+  .index-toolbar h2{font-family:"Fraunces",serif;font-weight:400;font-size:clamp(1.8rem,3vw,2.4rem);line-height:1.1}
+  .index-count{font-size:.95rem;color:var(--ink-soft);margin-top:10px}
+  .recipe-search{width:min(100%,440px)}
+  .recipe-search label{display:block;font-size:.95rem;margin-bottom:8px}
+  .search-field{display:flex;align-items:center;gap:12px;background:#fffaf2;border:1px solid var(--ink-soft);border-radius:4px;padding:0 14px}
+  .search-field:focus-within{outline:2px solid var(--paprika);outline-offset:3px}
+  .search-field svg{width:20px;height:20px;flex:none;color:var(--ink-soft)}
+  .search-field input{width:100%;min-width:0;height:50px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:1rem;outline:none;caret-color:var(--paprika)}
+  .search-field input::placeholder{color:var(--ink-soft);opacity:1}
+  .search-field button,.empty-state button{border:0;background:none;color:var(--paprika-deep);font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px;padding:0 5px}
+  .search-field button:hover,.empty-state button:hover{color:var(--ink)}
+  .recipe-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px;list-style:none}
+  .recipe-card{display:block;height:100%;color:var(--ink);text-decoration:none;transition:transform .2s ease}
+  .recipe-card:hover{transform:translateY(-2px)}
+  .card-photo{overflow:hidden;aspect-ratio:4/3;background:var(--cream-soft);border-radius:4px}
+  .card-photo img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .35s ease}
+  .recipe-card:hover img{transform:scale(1.03)}
+  .recipe-card h3{font-family:"Fraunces",serif;font-size:clamp(1.2rem,1.8vw,1.5rem);font-weight:500;line-height:1.15;margin-top:16px;text-decoration-color:var(--paprika);text-underline-offset:5px}
+  .recipe-card:hover h3{text-decoration:underline}
+  .card-name{color:var(--ink-soft);font-style:italic;font-size:.95rem;margin-top:4px}
+  .card-meta{font-size:.85rem;color:var(--ink-soft);margin-top:10px}
+  .empty-state{padding:40px 0;border-top:1px solid var(--line)}
+  .empty-state h3{font-family:"Fraunces",serif;font-size:1.5rem;font-weight:400}
+  .empty-state p{margin:8px 0;color:var(--ink-soft)}
+  .back-to-index{display:block;width:fit-content;margin:48px auto 0;color:var(--ink);text-underline-offset:5px;padding:10px 0;min-height:44px}
+  .back-to-index:hover{color:var(--paprika)}
+  @media(max-width:1100px){.recipe-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:800px){.recipe-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.index-toolbar{align-items:flex-start;flex-direction:column;gap:22px}.recipe-search{width:100%}.hero .lede{max-width:54ch}}
+  @media(max-width:480px){.recipe-grid{grid-template-columns:1fr;gap:28px}.hero h1{font-size:2.8rem}header.hero{padding-top:120px}.card-photo{aspect-ratio:3/2}}
 
   /* ---------- SECTION SHELL ---------- */
-  .recipe{padding:clamp(70px,9vw,140px) clamp(20px,5vw,64px);position:relative}
+  .recipe{padding:clamp(70px,9vw,140px) clamp(20px,5vw,64px);position:relative;scroll-margin-top:110px}
   .recipe.dark{background:var(--char);color:var(--cream)}
   .recipe.dark{--line:rgba(246,236,219,.16);--ink:var(--cream);--ink-soft:#c6b29c}
+  .recipe.dark .ingredients .lbl,.recipe.dark .side-grid .lbl,.recipe.dark .note b,.recipe.dark .finish .k{color:var(--ember)}
+  .side-method a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--ember)}
+  .side-method a:hover{color:var(--ember)}
 
   .r-head{display:grid;grid-template-columns:1fr;gap:2rem;margin-bottom:clamp(48px,7vw,90px);max-width:1280px;margin-inline:auto}
   @media(min-width:900px){.r-head{grid-template-columns:1.3fr .9fr;align-items:end}}
-  .r-head .index{font-family:"Fraunces",serif;font-size:clamp(1rem,2vw,1.2rem);color:var(--paprika);letter-spacing:.2em;text-transform:uppercase;margin-bottom:1rem}
+  .r-head .index{font-family:"Fraunces",serif;font-size:clamp(1rem,2vw,1.2rem);color:var(--ink-soft);letter-spacing:.2em;text-transform:uppercase;margin-bottom:1rem}
   .r-head h2{font-family:"Fraunces",serif;font-weight:300;font-size:clamp(2.6rem,7vw,6rem);line-height:.92;letter-spacing:-.02em}
   .r-head h2 em{font-style:italic;color:var(--paprika)}
   .r-head .desc{font-size:1.08rem;line-height:1.7;color:var(--ink-soft)}
@@ -243,13 +263,22 @@
   .side-head .source{margin-top:.9rem;font-size:.88rem;font-style:italic}
   .side-head .source a{color:inherit;text-decoration-color:var(--paprika);text-underline-offset:4px}
 
+  /* Finished-dish photographs and full recipes */
+  .recipe-photo{max-width:1280px;margin:0 auto clamp(34px,5vw,64px)}
+  .recipe-photo img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:3px;box-shadow:var(--shadow)}
+  .recipe-photo figcaption{margin-top:12px;font-size:.88rem;font-style:italic;color:var(--ink-soft)}
+  .recipe-details{max-width:1280px;margin:0 auto;padding:0;gap:clamp(32px,5vw,80px)}
+  .recipe-details .side-ing li{flex-wrap:wrap;row-gap:3px}
+  .recipe-details .side-ing h3.lbl{margin-top:28px;font-weight:400}
+  @media(max-width:759px){.recipe-photo img{aspect-ratio:4/3}}
+
   /* ---------- FOOTER ---------- */
   footer{
     background:var(--char);color:var(--cream-soft);padding:clamp(60px,8vw,110px) clamp(20px,5vw,64px) 50px;
     text-align:center;
   }
   footer .big{font-family:"Fraunces",serif;font-weight:300;font-size:clamp(2rem,6vw,4.5rem);line-height:1;letter-spacing:-.02em}
-  footer .big em{font-style:italic;color:var(--paprika)}
+  footer .big em{font-style:italic;color:var(--ember)}
   footer .sub{margin-top:1.6rem;color:#9c8674;font-size:.95rem;letter-spacing:.04em}
   footer .rule{width:60px;height:1px;background:var(--paprika);margin:2.4rem auto}
 
@@ -277,11 +306,13 @@
   .folk-band{height:54px;background-repeat:repeat-x;background-position:center;background-size:auto 38px;opacity:.9}
 
   /* reveal */
-  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal{opacity:1;transform:none}
   .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#recipes">Skip to recipes</a>
 <div class="wrap">
 
   <!-- Hungarian folk motif sprite (Kalocsa-style tulip & vines) -->
@@ -306,54 +337,99 @@
     </symbol>
   </svg>
 
-  <nav>
-    <div class="brand"><span class="dot"></span>Paprika&nbsp;&amp;&nbsp;Patience</div>
+  <nav aria-label="Main navigation">
+    <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>Paprika&nbsp;&amp;&nbsp;Patience</a>
     <div class="links">
-      <a href="#paprikash">Paprikash</a>
-      <a href="#nokedli">Nokedli</a>
-      <a href="#letcho">Lecsó</a>
-      <a href="#dumpling">Dumplings</a>
-      <a href="#krumplis">Krumplis Tészta</a>
-      <a class="cta" href="#paprikash">Start Cooking →</a>
+      <a href="#hen-soup">Soups</a>
+      <a href="#stuffed-cabbage">Stuffed cabbage</a>
+      <a class="cta" href="#recipes"><span class="nav-full">Browse&nbsp;</span>recipes</a>
     </div>
   </nav>
 
-  <header class="hero">
-    <div class="hero-tag">Hungarian Home Cooking · Est. Grandma</div>
-    <div class="eyebrow">Four dishes · one good side</div>
-    <h1>Slow heat,<br>sweet <em>paprika</em>,<br>no rush.</h1>
-    <p class="lede">A small kitchen, a wooden board, a spoonful of Hungarian red paprika folded in off the heat so it never burns. Four everyday classics — plus the soft little dumplings that go with them — built step by step, photographed exactly as they were cooked.</p>
-    <div class="folk-divider" aria-hidden="true"><svg viewBox="0 0 280 60"><use href="#folk"/></svg></div>
-    <div class="scroll-cue">
-      <a class="dish-link" href="#paprikash">
-        <span class="num">01</span>
-        <span class="meta"><b>Chicken Paprikash</b><span>Slow-braised · sour cream</span></span>
-      </a>
-      <a class="dish-link" href="#letcho">
-        <span class="num">02</span>
-        <span class="meta"><b>Lecsó</b><span>Peppers · tomato · onion</span></span>
-      </a>
-      <a class="dish-link" href="#dumpling">
-        <span class="num">03</span>
-        <span class="meta"><b>Potato Dumplings</b><span>Riced potato · boiled</span></span>
-      </a>
-      <a class="dish-link" href="#krumplis">
-        <span class="num">04</span>
-        <span class="meta"><b>Krumplis Tészta</b><span>Potatoes · pasta · lard</span></span>
-      </a>
-      <a class="dish-link" href="#nokedli">
-        <span class="num">+</span>
-        <span class="meta"><b>Nokedli</b><span>The side · egg dumplings</span></span>
-      </a>
-    </div>
+  <header class="hero" id="top">
+    <h1>A Hungarian<br><em>home kitchen.</em></h1>
+    <p class="lede">Golden Sunday soups, a generous spoonful of paprika, and recipes worth taking your time with. Find an old favorite or something new to put on the table.</p>
   </header>
+
+  <section class="recipe-index" id="recipes" aria-labelledby="recipe-index-title">
+    <div class="index-inner">
+      <div class="index-toolbar">
+        <div>
+          <h2 id="recipe-index-title">The recipe collection</h2>
+          <p class="index-count" id="recipe-count" role="status" aria-live="polite" aria-atomic="true">8 recipes · A–Z</p>
+        </div>
+        <form class="recipe-search" role="search" hidden>
+          <label for="recipe-search">Search English or Hungarian names</label>
+          <div class="search-field">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+            <input id="recipe-search" type="search" placeholder="Try cabbage, húsleves, or potato" autocomplete="off" aria-controls="recipe-grid" />
+            <button type="button" data-clear-search hidden>Clear</button>
+          </div>
+        </form>
+      </div>
+      <ul class="recipe-grid" id="recipe-grid">
+        <li data-search="beef soup marhahúsleves marha husleves broth carrots parsley root noodles Sunday soup">
+          <a class="recipe-card" href="#beef-soup">
+            <div class="card-photo"><img src="thumbnails/beef-soup.webp" width="1448" height="1086" alt="Golden beef broth with noodles, carrots, and tender beef" decoding="async" /></div>
+            <h3>Beef Soup</h3><p class="card-name" lang="hu">Marhahúsleves</p><p class="card-meta">Sunday soup · 3½–4½ hours</p>
+          </a>
+        </li>
+        <li data-search="chicken paprikash paprikás csirke csirkepaprikás paprika onion sour cream braise">
+          <a class="recipe-card" href="#paprikash">
+            <div class="card-photo"><img src="thumbnails/chicken-paprikash.webp" width="1200" height="900" alt="Homemade chicken paprikash in its creamy paprika sauce" decoding="async" /></div>
+            <h3>Chicken Paprikash</h3><p class="card-name" lang="hu">Paprikás csirke</p><p class="card-meta">Main dish · 1 hour 40 minutes</p>
+          </a>
+        </li>
+        <li data-search="hen soup tyúkhúsleves tyúk husleves chicken poultry broth carrots parsley root noodles Sunday soup">
+          <a class="recipe-card" href="#hen-soup">
+            <div class="card-photo"><img src="thumbnails/hen-soup.webp" width="1448" height="1086" alt="Clear hen soup with fine noodles, root vegetables, and hen meat" decoding="async" /></div>
+            <h3>Hen Soup</h3><p class="card-name" lang="hu">Tyúkhúsleves</p><p class="card-meta">Sunday soup · 3½–4½ hours</p>
+          </a>
+        </li>
+        <li data-search="krumplis tészta potato pasta potatoes lard onion paprika">
+          <a class="recipe-card" href="#krumplis">
+            <div class="card-photo"><img src="thumbnails/potato-pasta.webp" width="1448" height="1086" alt="Square pasta coated in potato, fried onion, and sweet paprika" loading="lazy" decoding="async" /></div>
+            <h3>Krumplis Tészta</h3><p class="card-name">Hungarian potato pasta</p><p class="card-meta">Main dish · 40 minutes</p>
+          </a>
+        </li>
+        <li data-search="lecsó lecso letcho peppers tomato onion paprika stew vegetables">
+          <a class="recipe-card" href="#letcho">
+            <div class="card-photo"><img src="thumbnails/lecso.webp" width="1200" height="900" alt="Stewed peppers, tomatoes, and onions in a pot of lecsó" loading="lazy" decoding="async" /></div>
+            <h3>Lecsó</h3><p class="card-name">Pepper &amp; tomato stew</p><p class="card-meta">Main dish · Stovetop</p>
+          </a>
+        </li>
+        <li data-search="nokedli egg dumplings galuska flour side dish vegetarian">
+          <a class="recipe-card" href="#nokedli">
+            <div class="card-photo"><img src="thumbnails/nokedli.webp" width="1448" height="1086" alt="A plate of soft Hungarian egg dumplings" loading="lazy" decoding="async" /></div>
+            <h3>Nokedli</h3><p class="card-name">Hungarian egg dumplings</p><p class="card-meta">Side dish · Boiled</p>
+          </a>
+        </li>
+        <li data-search="potato dumplings krumpligombóc burgonyagombóc potatoes flour boiled side dish vegetarian">
+          <a class="recipe-card" href="#dumpling">
+            <div class="card-photo"><img src="thumbnails/potato-dumplings.webp" width="1200" height="900" alt="Hand-rolled potato dumplings cooking in a pot" loading="lazy" decoding="async" /></div>
+            <h3>Potato Dumplings</h3><p class="card-name" lang="hu">Krumpligombóc</p><p class="card-meta">Side dish · 45 minutes</p>
+          </a>
+        </li>
+        <li data-search="stuffed cabbage töltött káposzta pork rice sauerkraut smoked meat sour cream paprika rolls">
+          <a class="recipe-card" href="#stuffed-cabbage">
+            <div class="card-photo"><img src="thumbnails/stuffed-cabbage.webp" width="1448" height="1086" alt="Pork-and-rice cabbage rolls with sauerkraut and sour cream" loading="lazy" decoding="async" /></div>
+            <h3>Stuffed Cabbage</h3><p class="card-name" lang="hu">Töltött káposzta</p><p class="card-meta">Main dish · About 3 hours</p>
+          </a>
+        </li>
+      </ul>
+      <div class="empty-state" id="recipe-empty" hidden>
+        <h3>No matching recipes</h3>
+        <p>Try a dish name or an ingredient, in English or Hungarian.</p>
+        <button type="button" data-clear-search>Show all recipes</button>
+      </div>
+    </div>
+  </section>
 
   <!-- ============ CHICKEN PAPRIKASH ============ -->
   <section class="recipe dark" id="paprikash">
     <div class="folk-divider reveal" aria-hidden="true"><svg viewBox="0 0 280 60"><use href="#folk"/></svg></div>
     <div class="r-head reveal">
       <div>
-        <div class="index">Recipe № 01</div>
         <h2>Chicken<br><em>Paprikash</em></h2>
       </div>
       <div class="desc">
@@ -524,7 +600,7 @@
         <div class="folk-divider" aria-hidden="true"><svg viewBox="0 0 280 60"><use href="#folk"/></svg></div>
         <div class="index">The side · made for the Paprikash</div>
         <h2><em>Nokedli</em></h2>
-        <p>Soft little Hungarian egg dumplings — the traditional partner for paprikash, scooped straight into that red sour-cream sauce. No special skill needed, just a nokedli maker (or a colander with big holes). No photos for this one, so here's the recipe in full.</p>
+        <p>Soft little Hungarian egg dumplings — the traditional partner for paprikash, scooped straight into that red sour-cream sauce. No special skill needed, just a nokedli maker (or a colander with big holes).</p>
         <span class="serves">Serves 4</span>
       </div>
       <div class="side-grid">
@@ -559,7 +635,6 @@
     <div class="folk-divider reveal" aria-hidden="true"><svg viewBox="0 0 280 60"><use href="#folk"/></svg></div>
     <div class="r-head reveal">
       <div>
-        <div class="index">Recipe № 02</div>
         <h2><em>Lecsó</em></h2>
       </div>
       <div class="desc">
@@ -679,7 +754,6 @@
     <div class="folk-divider reveal" aria-hidden="true"><svg viewBox="0 0 280 60"><use href="#folk"/></svg></div>
     <div class="r-head reveal">
       <div>
-        <div class="index">Recipe № 03</div>
         <h2>Potato<br><em>Dumplings</em></h2>
       </div>
       <div class="desc">
@@ -762,7 +836,7 @@
         <div class="folk-divider" aria-hidden="true"><svg viewBox="0 0 280 60"><use href="#folk"/></svg></div>
         <div class="index">Recipe № 04 · Potatoes &amp; pasta</div>
         <h2>Krumplis<br><em>Tészta</em></h2>
-        <p>Pasta tossed with riced potato in paprika-red lard — cheap, filling and pure Hungarian comfort. The secret is the onion: fried until properly golden brown, not just softened, so it carries the whole dish. Lard only, no oil. No photos for this one yet, so here's the recipe in full.</p>
+        <p>Pasta tossed with riced potato in paprika-red lard — cheap, filling and pure Hungarian comfort. The secret is the onion: fried until properly golden brown, not just softened, so it carries the whole dish. Lard only, no oil.</p>
         <span class="serves">Serves 5</span><span class="serves">≈ 40 min</span>
         <p class="source">Adapted from <a href="https://www.nosalty.hu/recept/tokeletes-krumplis-teszta-ahogy-mi-szeretjuk" target="_blank" rel="noopener">“Tökéletes krumplis tészta – ahogy mi szeretjük” by Walaky on Nosalty</a></p>
       </div>
@@ -830,20 +904,224 @@
     </div>
   </section>
 
+  <!-- ============ HEN SOUP ============ -->
+  <section class="recipe dark" id="hen-soup" aria-labelledby="hen-soup-title">
+    <div class="folk-divider" aria-hidden="true"><svg viewBox="0 0 280 60"><use href="#folk"/></svg></div>
+    <div class="r-head">
+      <div><h2 id="hen-soup-title">Hen<br><em>Soup</em></h2></div>
+      <div class="desc">
+        <p><span lang="hu">Tyúkhúsleves</span> is the Hungarian Sunday table in a bowl: a mature hen, sweet root vegetables, and clear golden broth poured over fine egg noodles. A slow, barely trembling simmer draws out the flavor.</p>
+        <div class="stats">
+          <div><b>6–8</b><span>Servings</span></div>
+          <div><b>30 min</b><span>Preparation</span></div>
+          <div><b>3–4 hours</b><span>Gentle simmer</span></div>
+        </div>
+      </div>
+    </div>
+    <figure class="recipe-photo">
+      <img src="hen_soup/finished.jpeg" width="1448" height="1086" alt="Traditional Hungarian hen soup with clear golden broth, fine egg noodles, carrots, and tender hen meat" loading="lazy" decoding="async" />
+    </figure>
+    <div class="side-grid recipe-details">
+      <div class="side-ing">
+        <h3 class="lbl">Ingredients · serves 6–8</h3>
+        <ul>
+          <li>Mature hen, jointed <span>about 2 kg / 4½ lb</span></li>
+          <li>Cold water <span>about 4 liters / 17 cups</span></li>
+          <li>Carrots, peeled <span>4 medium</span></li>
+          <li>Parsley roots, peeled <span>2 medium</span></li>
+          <li>Celeriac, peeled <span>200 g / 7 oz</span></li>
+          <li>Yellow onion, washed, loose skin removed <span>1 whole</span></li>
+          <li>Garlic, peeled <span>2 cloves</span></li>
+          <li>Black peppercorns <span>10</span></li>
+          <li>Fresh parsley <span>1 small bunch</span></li>
+          <li>Salt <span>start with 2 tsp; adjust</span></li>
+          <li>Fine egg noodles (<span lang="hu">cérnametélt</span>) <span>150–200 g / 5–7 oz</span></li>
+        </ul>
+        <div class="side-method"><div class="note"><b>Finding the right ingredients</b>Look for a stewing hen at a butcher or poultry market. An ordinary chicken cooks faster and gives a lighter broth. If parsley root is unavailable, substitute parsnip; it will taste a little sweeter.</div></div>
+      </div>
+      <div class="side-method">
+        <h3 class="lbl">Method</h3>
+        <ol>
+          <li><b>Start cold.</b> Put the jointed hen in a large stockpot and add about 4 liters of cold water, enough to cover it by a few centimeters. Bring it slowly toward a simmer over medium-low heat.</li>
+          <li><b>Skim patiently.</b> As foam rises, lift it off with a spoon or fine skimmer. Turn the heat down so only an occasional bubble breaks the surface. Avoid a rolling boil and do not stir.</li>
+          <li><b>Add the vegetables.</b> Cut the carrots and parsley roots into large lengths and the celeriac into chunks. Add them with the whole onion, garlic, peppercorns, parsley stems, and 2 teaspoons of salt. Reserve the parsley leaves for serving.</li>
+          <li><b>Let it barely simmer.</b> Cook with the lid slightly ajar for about 3–4 hours in total, until the hen is very tender. An older bird may need longer. Lift out the vegetables as soon as they are tender, usually after 60–90 minutes, and keep them covered. Add a little hot water if the meat becomes exposed.</li>
+          <li><b>Settle and strain.</b> Lift the hen out carefully. Let the broth settle for 10 minutes, then ladle it through a fine sieve into a clean pot without disturbing the sediment. Discard the spent onion, garlic, peppercorns, and parsley stems. Taste the broth and adjust the salt.</li>
+          <li><b>Cook the noodles separately.</b> Boil the fine egg noodles in salted water according to the packet and drain. Keeping them out of the stockpot helps the broth stay clear.</li>
+          <li><b>Bring it to the table.</b> Divide noodles, sliced cooked vegetables, and meat removed from the bones between warm bowls. Ladle over the hot broth and scatter with the reserved parsley leaves.</li>
+        </ol>
+        <div class="note"><b>The Sunday way</b>Serve the broth and noodles first, then offer the boiled hen and vegetables on a platter. For a beef version, try the <a href="#beef-soup">marhahúsleves below</a>.</div>
+      </div>
+    </div>
+    <a class="back-to-index" href="#recipes">Back to all recipes</a>
+  </section>
+
+  <!-- ============ BEEF SOUP ============ -->
+  <section class="recipe" id="beef-soup" aria-labelledby="beef-soup-title">
+    <div class="folk-divider" aria-hidden="true"><svg viewBox="0 0 280 60"><use href="#folk"/></svg></div>
+    <div class="r-head">
+      <div><h2 id="beef-soup-title">Beef<br><em>Soup</em></h2></div>
+      <div class="desc">
+        <p><span lang="hu">Marhahúsleves</span> is a deeply flavored, clear Hungarian beef broth with root vegetables and fine egg noodles. Beef shank and a marrow bone give it body; slow cooking keeps it golden and clear.</p>
+        <div class="stats">
+          <div><b>6–8</b><span>Servings</span></div>
+          <div><b>30 min</b><span>Preparation</span></div>
+          <div><b>3–4 hours</b><span>Gentle simmer</span></div>
+        </div>
+      </div>
+    </div>
+    <figure class="recipe-photo">
+      <img src="beef_soup/finished.jpeg" width="1448" height="1086" alt="Clear Hungarian beef soup with tender beef, carrots, parsley root, and thin egg noodles" loading="lazy" decoding="async" />
+    </figure>
+    <div class="side-grid recipe-details">
+      <div class="side-ing">
+        <h3 class="lbl">Ingredients · serves 6–8</h3>
+        <ul>
+          <li>Beef shank or brisket, in large pieces <span>1.5 kg / 3⅓ lb</span></li>
+          <li>Beef marrow or soup bones <span>500 g / 1 lb</span></li>
+          <li>Cold water <span>about 4 liters / 17 cups</span></li>
+          <li>Carrots, peeled <span>4 medium</span></li>
+          <li>Parsley roots, peeled <span>2 medium</span></li>
+          <li>Celeriac, peeled <span>200 g / 7 oz</span></li>
+          <li>Yellow onion, washed, loose skin removed <span>1 whole</span></li>
+          <li>Garlic, peeled <span>2 cloves</span></li>
+          <li>Black peppercorns <span>10–12</span></li>
+          <li>Fresh parsley <span>1 small bunch</span></li>
+          <li>Salt <span>start with 2 tsp; adjust</span></li>
+          <li>Fine egg noodles <span>150–200 g / 5–7 oz</span></li>
+        </ul>
+        <div class="side-method"><div class="note"><b>A clear broth</b>Use unroasted meat and bones for this traditional clear soup. Leave the meat in large pieces, skim the foam, and keep the heat very low. Parsnip can stand in for parsley root.</div></div>
+      </div>
+      <div class="side-method">
+        <h3 class="lbl">Method</h3>
+        <ol>
+          <li><b>Start with cold water.</b> Place the beef and bones in a large stockpot. Add about 4 liters of cold water, enough to cover by a few centimeters, and slowly bring toward a simmer.</li>
+          <li><b>Skim the surface.</b> Remove the foam as it appears during the first 30–45 minutes. Keep the broth below a rolling boil; it should only tremble. Do not stir.</li>
+          <li><b>Give the beef a head start.</b> Add the whole onion, garlic, peppercorns, and 2 teaspoons of salt. Simmer gently with the lid slightly ajar for about 1½–2 hours.</li>
+          <li><b>Add the root vegetables.</b> Cut the carrots and parsley roots into large lengths, and the celeriac into chunks. Add them with the parsley stems, reserving the leaves. Cook for another 1–1½ hours, or until the meat is fork-tender. Total cooking time is usually 3–4 hours; some cuts need longer. Remove the vegetables when tender so they keep their shape.</li>
+          <li><b>Lift out and strain.</b> Carefully remove the beef and bones. Rest the broth for 10 minutes, then ladle it through a fine sieve into a clean pot, leaving the sediment behind. Discard the spent aromatics and adjust the salt.</li>
+          <li><b>Prepare the noodles.</b> Cook the fine egg noodles in a separate pot of salted water according to the packet. Drain and divide between bowls with the cooked vegetables and slices of beef.</li>
+          <li><b>Serve hot.</b> Pour the clear broth over the noodles and finish with parsley leaves. You can also serve the boiled beef separately with the vegetables and prepared horseradish.</li>
+        </ol>
+        <div class="note"><b>Keep the noodles separate</b>Add them to individual bowls, rather than the whole pot, so they do not soak up the broth while it stands.</div>
+      </div>
+    </div>
+    <a class="back-to-index" href="#recipes">Back to all recipes</a>
+  </section>
+
+  <!-- ============ STUFFED CABBAGE ============ -->
+  <section class="recipe dark" id="stuffed-cabbage" aria-labelledby="stuffed-cabbage-title">
+    <div class="folk-divider" aria-hidden="true"><svg viewBox="0 0 280 60"><use href="#folk"/></svg></div>
+    <div class="r-head">
+      <div><h2 id="stuffed-cabbage-title">Stuffed<br><em>Cabbage</em></h2></div>
+      <div class="desc">
+        <p><span lang="hu">Töltött káposzta</span>: tender sauerkraut leaves wrapped around pork and rice, nestled into shredded sauerkraut with smoked pork and sweet paprika. This traditional sour-cabbage version is a favorite for Christmas and slow weekend lunches.</p>
+        <div class="stats">
+          <div><b>6</b><span>Servings · 12 rolls</span></div>
+          <div><b>45 min</b><span>Preparation</span></div>
+          <div><b>2 hours</b><span>Gentle simmer</span></div>
+        </div>
+      </div>
+    </div>
+    <figure class="recipe-photo">
+      <img src="stuffed_cabbage/finished.jpeg" width="1448" height="1086" alt="Hungarian stuffed sauerkraut leaves filled with pork and rice, served with smoked pork, shredded sauerkraut, and sour cream" loading="lazy" decoding="async" />
+    </figure>
+    <div class="side-grid recipe-details">
+      <div class="side-ing">
+        <h3 class="lbl">For the rolls · serves 6</h3>
+        <ul>
+          <li>Large fermented cabbage leaves <span>12</span></li>
+          <li>Ground pork, with some fat <span>700 g / 1½ lb</span></li>
+          <li>Uncooked white rice, rinsed <span>100 g / ½ cup</span></li>
+          <li>Yellow onion, finely chopped <span>1 large</span></li>
+          <li>Lard <span>1 tbsp</span></li>
+          <li>Garlic, minced <span>3 cloves</span></li>
+          <li>Sweet Hungarian paprika <span>2 tsp</span></li>
+          <li>Ground black pepper <span>½ tsp</span></li>
+          <li>Salt <span>about 1 tsp, to taste</span></li>
+        </ul>
+        <h3 class="lbl">For the pot &amp; serving</h3>
+        <ul>
+          <li>Shredded sauerkraut, drained <span>1 kg / 2¼ lb</span></li>
+          <li>Smoked pork ribs or smoked bacon <span>300 g / 10½ oz</span></li>
+          <li>Sweet Hungarian paprika <span>1 tsp</span></li>
+          <li>Bay leaves <span>2</span></li>
+          <li>Water or unsalted stock <span>about 1–1.2 liters / 4–5 cups</span></li>
+          <li>Sour cream <span>200 g / about ¾ cup</span></li>
+          <li>Fresh crusty bread <span>to serve</span></li>
+        </ul>
+        <div class="side-method"><div class="note"><b>The cabbage matters</b>Look for whole sour cabbage leaves or a whole fermented cabbage head at an Eastern European grocery. If unavailable, soften fresh cabbage leaves in simmering water and use them with the shredded sauerkraut; the flavor will be milder.</div></div>
+      </div>
+      <div class="side-method">
+        <h3 class="lbl">Method</h3>
+        <ol>
+          <li><b>Prepare the cabbage.</b> Separate 12 large fermented leaves and shave down each thick central rib without cutting through the leaf. Taste the leaves and shredded sauerkraut; rinse briefly only if very salty or sharply sour. Drain. Cut the smoked pork into manageable pieces.</li>
+          <li><b>Soften the onion.</b> Melt the lard in a skillet and gently cook the chopped onion for 8–10 minutes, until soft. Take off the heat, stir in the 2 teaspoons of paprika, and let cool.</li>
+          <li><b>Mix the filling.</b> Combine the ground pork, rinsed uncooked rice, cooled paprika onion, garlic, pepper, and about 1 teaspoon of salt. Use less salt if the leaves and smoked pork are very salty. Mix gently.</li>
+          <li><b>Roll loosely.</b> Divide the filling into 12 portions. Place one portion near the base of each leaf, fold in the sides, and roll it up. Leave a little room inside for the raw rice to expand. If a leaf is too small, overlap it with another piece.</li>
+          <li><b>Layer the pot.</b> Spread half the shredded sauerkraut over the bottom of a large heavy pot. Add half the smoked pork and the bay leaves. Arrange the rolls snugly, seam-side down, then cover with the remaining sauerkraut and smoked pork. Sprinkle over 1 teaspoon of paprika.</li>
+          <li><b>Add liquid and simmer.</b> Pour in enough water or unsalted stock to just cover the rolls, about 1–1.2 liters depending on the pot. Bring to a gentle simmer, cover, and cook over low heat for about 2 hours. Do not stir; gently shake the pot now and then. Add a little hot water if needed to prevent the bottom drying out.</li>
+          <li><b>Check and rest.</b> Open one roll to check that the pork is fully cooked, the rice is soft, and the leaf is tender; continue cooking if needed. Let the covered pot rest off the heat for 15–20 minutes before serving.</li>
+          <li><b>Serve generously.</b> Spoon sauerkraut and a little cooking liquid onto each plate, add two rolls and some smoked pork, and finish with sour cream. Serve with crusty bread.</li>
+        </ol>
+        <div class="note"><b>Make it ahead</b>The flavor deepens overnight. Cool leftovers promptly, refrigerate in shallow containers, and reheat gently until steaming hot, adding a splash of water as needed.</div>
+      </div>
+    </div>
+    <a class="back-to-index" href="#recipes">Back to all recipes</a>
+  </section>
+
   <footer>
     <div class="folk-divider" aria-hidden="true"><svg viewBox="0 0 280 60"><use href="#folk"/></svg></div>
     <div class="big">Cook slow.<br>Stir with <em>love</em>.</div>
     <div class="rule"></div>
-    <div class="sub">Paprika &amp; Patience · A Hungarian home kitchen · Photographed step by step</div>
+    <div class="sub">Paprika &amp; Patience · A Hungarian home kitchen</div>
+    <div class="sub">Original cooking photos alongside AI-generated serving images for the soups, stuffed cabbage, nokedli, and potato pasta.</div>
   </footer>
 
 </div>
 
 <script>
-  const io=new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
-  },{threshold:.12,rootMargin:"0px 0px -8% 0px"});
-  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  const searchForm = document.querySelector('.recipe-search');
+  const searchInput = document.getElementById('recipe-search');
+  const recipeGrid = document.getElementById('recipe-grid');
+  const recipeCards = [...recipeGrid.children];
+  const recipeCount = document.getElementById('recipe-count');
+  const emptyState = document.getElementById('recipe-empty');
+  const clearButtons = document.querySelectorAll('[data-clear-search]');
+  const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('en').trim();
+
+  // Keep the collection alphabetical as recipes are added.
+  const collator = new Intl.Collator('en', { sensitivity: 'base' });
+  recipeCards.sort((a, b) => collator.compare(a.querySelector('h3').textContent, b.querySelector('h3').textContent));
+  recipeCards.forEach(card => {
+    recipeGrid.append(card);
+    card.searchText = normalize(card.textContent + ' ' + card.dataset.search);
+  });
+
+  function filterRecipes() {
+    const terms = normalize(searchInput.value).split(/\s+/).filter(Boolean);
+    let visible = 0;
+    recipeCards.forEach(card => {
+      const matches = terms.every(term => card.searchText.includes(term));
+      card.hidden = !matches;
+      if (matches) visible++;
+    });
+    recipeCount.textContent = terms.length
+      ? `${visible} of ${recipeCards.length} recipes · A–Z`
+      : `${recipeCards.length} recipes · A–Z`;
+    emptyState.hidden = visible > 0;
+    searchForm.querySelector('[data-clear-search]').hidden = searchInput.value.length === 0;
+  }
+
+  searchForm.addEventListener('submit', event => event.preventDefault());
+  searchInput.addEventListener('input', filterRecipes);
+  clearButtons.forEach(button => button.addEventListener('click', () => {
+    searchInput.value = '';
+    filterRecipes();
+    searchInput.focus();
+  }));
+  filterRecipes();
+  searchForm.hidden = false;
 </script>
 </body>
 </html>
